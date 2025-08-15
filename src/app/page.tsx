@@ -7,7 +7,7 @@ import {
   CardContent,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { BookOpen, Sparkles, Scale } from "lucide-react";
+import { BookOpen, Sparkles, Scale, GraduationCap, Gavel } from "lucide-react";
 
 export default function Home() {
   return (
@@ -25,7 +25,7 @@ export default function Home() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 w-full max-w-6xl">
         <Card className="hover:shadow-lg transition-shadow duration-300">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 font-headline">
@@ -58,6 +58,40 @@ export default function Home() {
               <Button variant="secondary" className="w-full font-bold">
                 Tạo câu hỏi
               </Button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="hover:shadow-lg transition-shadow duration-300">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 font-headline">
+              <GraduationCap className="h-6 w-6 text-primary" />
+              Kiến thức GDCT
+            </CardTitle>
+            <CardDescription className="font-body">
+              Câu hỏi trắc nghiệm về giáo dục chính trị.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/quiz-gdct" passHref>
+              <Button className="w-full font-bold">Làm bài</Button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="hover:shadow-lg transition-shadow duration-300">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 font-headline">
+              <Gavel className="h-6 w-6 text-primary" />
+              Kiến thức Pháp luật
+            </CardTitle>
+            <CardDescription className="font-body">
+              Câu hỏi trắc nghiệm về hệ thống pháp luật Việt Nam.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/quiz-phapluat" passHref>
+              <Button className="w-full font-bold">Làm bài</Button>
             </Link>
           </CardContent>
         </Card>
