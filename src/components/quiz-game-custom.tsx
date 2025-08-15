@@ -4,8 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import type { Question } from "@/lib/questions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { CheckCircle, XCircle, Award, ArrowLeft, RefreshCw } from "lucide-react";
+import { CheckCircle, XCircle, Award, ArrowLeft, RefreshCw, Clock } from "lucide-react";
 import Link from 'next/link';
 
 const DEFAULT_TIME_LIMIT = 20; // Default 20 seconds per question
@@ -74,14 +73,14 @@ export function CustomQuizGame({ initialQuestions, title, initialBackground, ini
         if (!isAnswered) {
             return `${baseClass} bg-card/80 backdrop-blur-sm hover:scale-105 hover:bg-card/100`;
         }
-        const isCorrect = option === questions[currentQuestionIndex].correctAnswer;
+        const isCorrectAnswer = option === questions[currentQuestionIndex].correctAnswer;
         const isSelected = option === selectedAnswer;
 
-        if (isCorrect) {
+        if (isCorrectAnswer) {
             return `${baseClass} scale-105 bg-green-500/90 text-white border-green-600 ring-4 ring-green-300`;
         }
-        if (isSelected && !isCorrect) {
-            return `${baseClass} scale-105 bg-red-500/90 text-white border-red-600 ring-4 ring-red-300`;
+        if (isSelected && !isCorrectAnswer) {
+            return `${baseClass} scale-105 bg-card/80 ring-4 ring-red-500`;
         }
         return `${baseClass} disabled:opacity-50 bg-card/80 backdrop-blur-sm`;
     };
@@ -161,9 +160,12 @@ export function CustomQuizGame({ initialQuestions, title, initialBackground, ini
                     </p>
                 </div>
                 <Card className="animate-in fade-in bg-card/80 backdrop-blur-sm border-white/20">
-                    <CardHeader>
-                        <Progress value={(timeLeft / timeLimit) * 100} className="w-full h-2 mb-4" />
-                        <CardTitle className="font-headline text-2xl leading-snug">
+                    <CardHeader className="relative">
+                        <div className="absolute top-4 right-4 flex items-center gap-2 text-primary font-bold font-mono text-lg bg-card/80 px-3 py-1 rounded-full">
+                            <Clock className="h-5 w-5"/>
+                            <span>{timeLeft}</span>
+                        </div>
+                        <CardTitle className="font-headline text-2xl leading-snug pr-20">
                             <span className="text-muted-foreground mr-2">{currentQuestionIndex + 1}.</span>
                             {currentQuestion.question}
                         </CardTitle>
@@ -183,7 +185,7 @@ export function CustomQuizGame({ initialQuestions, title, initialBackground, ini
                                     {isAnswered && (
                                         <>
                                             {option === questions[currentQuestionIndex].correctAnswer && <CheckCircle className="ml-2 h-5 w-5 text-white"/>}
-                                            {option === selectedAnswer && option !== questions[currentQuestionIndex].correctAnswer && <XCircle className="ml-2 h-5 w-5 text-white"/>}
+                                            {option === selectedAnswer && option !== questions[currentQuestionIndex].correctAnswer && <XCircle className="ml-2 h-5 w-5 text-red-500"/>}
                                         </>
                                     )}
                                 </div>
