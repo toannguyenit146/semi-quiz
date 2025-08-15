@@ -2,6 +2,7 @@ export type Question = {
   question: string;
   options: string[];
   correctAnswer: string;
+  timeLimit?: number;
 };
 
 export const sampleQuestions: Question[] = [

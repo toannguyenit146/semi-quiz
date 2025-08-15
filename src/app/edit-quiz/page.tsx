@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { ArrowLeft, Save, Trash2, PlusCircle, Upload, Image as ImageIcon } from 'lucide-react';
+import { ArrowLeft, Save, Trash2, PlusCircle, Upload, Image as ImageIcon, Clock } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { Question } from '@/lib/questions';
 
@@ -18,24 +18,31 @@ const defaultQuizData: { [key: string]: { [key: string]: { questions: Question[]
   gdct: {
     'chu-de-1': {
         title: "Tư tưởng Hồ Chí Minh",
-        questions: [{ question: "Tư tưởng cốt lõi của Chủ tịch Hồ Chí Minh là gì?", options: ["Độc lập dân tộc gắn liền với chủ nghĩa xã hội", "Công nghiệp hóa, hiện đại hóa", "Kinh tế thị trường định hướng xã hội chủ nghĩa", "Hội nhập quốc tế"], correctAnswer: "Độc lập dân tộc gắn liền với chủ nghĩa xã hội" }],
+        questions: [{ question: "Tư tưởng cốt lõi của Chủ tịch Hồ Chí Minh là gì?", options: ["Độc lập dân tộc gắn liền với chủ nghĩa xã hội", "Công nghiệp hóa, hiện đại hóa", "Kinh tế thị trường định hướng xã hội chủ nghĩa", "Hội nhập quốc tế"], correctAnswer: "Độc lập dân tộc gắn liền với chủ nghĩa xã hội", timeLimit: 20 }],
         background: "https://placehold.co/1920x1080.png"
     },
     'chu-de-2': {
         title: "Lịch sử Đảng",
-        questions: [{ question: "Đại hội Đảng Cộng sản Việt Nam lần thứ nhất diễn ra vào năm nào?", options: ["1930", "1935", "1945", "1951"], correctAnswer: "1935" }],
+        questions: [{ question: "Đại hội Đảng Cộng sản Việt Nam lần thứ nhất diễn ra vào năm nào?", options: ["1930", "1935", "1945", "1951"], correctAnswer: "1935", timeLimit: 20 }],
         background: "https://placehold.co/1920x1080.png"
     }
   },
   phapluat: {
     'hien-phap': {
         title: "Hiến pháp",
-        questions: [{ question: "Theo Hiến pháp 2013, cơ quan nào có quyền giám sát tối cao đối với toàn bộ hoạt động của Nhà nước?", options: ["Chính phủ", "Tòa án nhân dân tối cao", "Viện kiểm sát nhân dân tối cao", "Quốc hội"], correctAnswer: "Quốc hội" }],
+        questions: [{ question: "Theo Hiến pháp 2013, cơ quan nào có quyền giám sát tối cao đối với toàn bộ hoạt động của Nhà nước?", options: ["Chính phủ", "Tòa án nhân dân tối cao", "Viện kiểm sát nhân dân tối cao", "Quốc hội"], correctAnswer: "Quốc hội", timeLimit: 20 }],
         background: "https://placehold.co/1920x1080.png"
     },
     'luat-hinh-su': {
         title: "Luật Hình sự",
-        questions: [{ question: "Người đủ bao nhiêu tuổi trở lên thì phải chịu trách nhiệm hình sự về mọi tội phạm?", options: ["14 tuổi", "16 tuổi", "18 tuổi", "20 tuổi"], correctAnswer: "16 tuổi" }],
+        questions: [{ question: "Người đủ bao nhiêu tuổi trở lên thì phải chịu trách nhiệm hình sự về mọi tội phạm?", options: ["14 tuổi", "16 tuổi", "18 tuổi", "20 tuổi"], correctAnswer: "16 tuổi", timeLimit: 20 }],
+        background: "https://placehold.co/1920x1080.png"
+    }
+  },
+  thuongtruc: {
+    'chu-de-mau': {
+        title: "Chủ đề mẫu",
+        questions: [{ question: "Đây là câu hỏi mẫu", options: ["A", "B", "C", "D"], correctAnswer: "A", timeLimit: 20 }],
         background: "https://placehold.co/1920x1080.png"
     }
   }
@@ -79,7 +86,7 @@ export default function EditQuizPage() {
         }
     }, [category, topicId]);
 
-    const handleQuestionChange = (index: number, field: keyof Question, value: string | string[]) => {
+    const handleQuestionChange = (index: number, field: keyof Question, value: string | string[] | number) => {
         const newQuestions = [...questions];
         (newQuestions[index] as any)[field] = value;
         setQuestions(newQuestions);
@@ -92,7 +99,7 @@ export default function EditQuizPage() {
     };
 
     const addQuestion = () => {
-        setQuestions([...questions, { question: '', options: ['', '', '', ''], correctAnswer: '' }]);
+        setQuestions([...questions, { question: '', options: ['', '', '', ''], correctAnswer: '', timeLimit: 20 }]);
     };
     
     const removeQuestion = (index: number) => {
@@ -199,6 +206,19 @@ export default function EditQuizPage() {
                                                     onChange={e => handleOptionChange(qIndex, oIndex, e.target.value)}
                                                 />
                                             ))}
+                                        </div>
+                                         <div className="space-y-2">
+                                            <Label className="mb-2 block">Thời gian trả lời (giây)</Label>
+                                             <div className="flex items-center gap-2">
+                                                <Clock className="h-4 w-4 text-muted-foreground" />
+                                                <Input 
+                                                    type="number"
+                                                    placeholder="Mặc định: 20s"
+                                                    value={q.timeLimit || 20}
+                                                    onChange={e => handleQuestionChange(qIndex, 'timeLimit', parseInt(e.target.value, 10) || 20)}
+                                                    className="w-32"
+                                                />
+                                            </div>
                                         </div>
                                         <div>
                                             <Label className="mb-2 block">Đáp án đúng</Label>

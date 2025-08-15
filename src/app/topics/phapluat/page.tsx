@@ -42,10 +42,11 @@ export default function PhapLuatTopicsPage() {
     const [newTopicTitle, setNewTopicTitle] = useState("");
     const [newTopicDescription, setNewTopicDescription] = useState("");
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const category = "phapluat";
 
     const checkTopicsForQuestions = (topicsToCheck: Omit<Topic, 'hasQuestions'>[]): Topic[] => {
         return topicsToCheck.map(topic => {
-            const savedQuizData = localStorage.getItem(`quiz-phapluat-${topic.id}`);
+            const savedQuizData = localStorage.getItem(`quiz-${category}-${topic.id}`);
             let hasQuestions = false;
             if (savedQuizData) {
                 const quizData = JSON.parse(savedQuizData);
@@ -60,7 +61,7 @@ export default function PhapLuatTopicsPage() {
     };
 
     useEffect(() => {
-        const savedTopics = localStorage.getItem("phapluat-topics");
+        const savedTopics = localStorage.getItem(`${category}-topics`);
         let topicsToLoad: Omit<Topic, 'hasQuestions'>[];
         if (savedTopics) {
             topicsToLoad = JSON.parse(savedTopics);
@@ -73,7 +74,7 @@ export default function PhapLuatTopicsPage() {
     const saveTopics = (newTopics: Omit<Topic, 'hasQuestions'>[]) => {
         const topicsWithQuestionStatus = checkTopicsForQuestions(newTopics);
         setTopics(topicsWithQuestionStatus);
-        localStorage.setItem("phapluat-topics", JSON.stringify(newTopics));
+        localStorage.setItem(`${category}-topics`, JSON.stringify(newTopics));
     };
 
     const handleAddTopic = () => {
@@ -97,7 +98,7 @@ export default function PhapLuatTopicsPage() {
         const currentTopics = topics.map(({id, title, description}) => ({id, title, description}));
         const updatedTopics = currentTopics.filter(topic => topic.id !== topicId);
         saveTopics(updatedTopics);
-        localStorage.removeItem(`quiz-phapluat-${topicId}`);
+        localStorage.removeItem(`quiz-${category}-${topicId}`);
     };
 
   return (
@@ -168,14 +169,14 @@ export default function PhapLuatTopicsPage() {
                         </CardHeader>
                         <CardContent className="flex-grow"></CardContent>
                         <CardFooter className="flex gap-4">
-                             <Link href={`/quiz-phapluat?topic=${topic.id}`} passHref className="flex-1"
+                             <Link href={`/quiz?category=${category}&topic=${topic.id}`} passHref className="flex-1"
                                  onClick={(e) => !topic.hasQuestions && e.preventDefault()}>
                                 <Button className="w-full" disabled={!topic.hasQuestions} aria-disabled={!topic.hasQuestions}>
                                     <Play className="mr-2 h-4 w-4"/>
                                     Bắt đầu
                                 </Button>
                             </Link>
-                             <Link href={`/edit-quiz?category=phapluat&topic=${topic.id}`} passHref className="flex-1">
+                             <Link href={`/edit-quiz?category=${category}&topic=${topic.id}`} passHref className="flex-1">
                                 <Button variant="outline" className="w-full">
                                     <Settings className="mr-2 h-4 w-4"/>
                                     Điều chỉnh

@@ -42,10 +42,11 @@ export default function GdctTopicsPage() {
     const [newTopicTitle, setNewTopicTitle] = useState("");
     const [newTopicDescription, setNewTopicDescription] = useState("");
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const category = "gdct";
 
     const checkTopicsForQuestions = (topicsToCheck: Omit<Topic, 'hasQuestions'>[]): Topic[] => {
         return topicsToCheck.map(topic => {
-            const savedQuizData = localStorage.getItem(`quiz-gdct-${topic.id}`);
+            const savedQuizData = localStorage.getItem(`quiz-${category}-${topic.id}`);
             let hasQuestions = false;
             if (savedQuizData) {
                 const quizData = JSON.parse(savedQuizData);
@@ -61,7 +62,7 @@ export default function GdctTopicsPage() {
     };
 
     useEffect(() => {
-        const savedTopics = localStorage.getItem("gdct-topics");
+        const savedTopics = localStorage.getItem(`${category}-topics`);
         let topicsToLoad: Omit<Topic, 'hasQuestions'>[];
         if (savedTopics) {
             topicsToLoad = JSON.parse(savedTopics);
@@ -74,7 +75,7 @@ export default function GdctTopicsPage() {
     const saveTopics = (newTopics: Omit<Topic, 'hasQuestions'>[]) => {
         const topicsWithQuestionStatus = checkTopicsForQuestions(newTopics);
         setTopics(topicsWithQuestionStatus);
-        localStorage.setItem("gdct-topics", JSON.stringify(newTopics));
+        localStorage.setItem(`${category}-topics`, JSON.stringify(newTopics));
     };
 
     const handleAddTopic = () => {
@@ -100,7 +101,7 @@ export default function GdctTopicsPage() {
         const updatedTopics = currentTopics.filter(topic => topic.id !== topicId);
         saveTopics(updatedTopics);
         // Also remove quiz data associated with the topic
-        localStorage.removeItem(`quiz-gdct-${topicId}`);
+        localStorage.removeItem(`quiz-${category}-${topicId}`);
     };
 
   return (
@@ -171,14 +172,14 @@ export default function GdctTopicsPage() {
                         </CardHeader>
                         <CardContent className="flex-grow"></CardContent>
                         <CardFooter className="flex gap-4">
-                             <Link href={`/quiz-gdct?topic=${topic.id}`} passHref className="flex-1"
+                             <Link href={`/quiz?category=${category}&topic=${topic.id}`} passHref className="flex-1"
                                 onClick={(e) => !topic.hasQuestions && e.preventDefault()}>
                                 <Button className="w-full" disabled={!topic.hasQuestions} aria-disabled={!topic.hasQuestions}>
                                     <Play className="mr-2 h-4 w-4"/>
                                     Bắt đầu
                                 </Button>
                             </Link>
-                            <Link href={`/edit-quiz?category=gdct&topic=${topic.id}`} passHref className="flex-1">
+                            <Link href={`/edit-quiz?category=${category}&topic=${topic.id}`} passHref className="flex-1">
                                 <Button variant="outline" className="w-full">
                                     <Settings className="mr-2 h-4 w-4"/>
                                     Điều chỉnh

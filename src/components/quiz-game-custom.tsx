@@ -1,14 +1,14 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import type { Question } from "@/lib/questions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { CheckCircle, XCircle, Award, ArrowLeft, RefreshCw, Upload, Image as ImageIcon } from "lucide-react";
+import { CheckCircle, XCircle, Award, ArrowLeft, RefreshCw } from "lucide-react";
 import Link from 'next/link';
 
-const TIME_LIMIT = 20; // 20 seconds per question
+const DEFAULT_TIME_LIMIT = 20; // Default 20 seconds per question
 
 interface CustomQuizGameProps {
     initialQuestions: Question[];
@@ -18,36 +18,34 @@ interface CustomQuizGameProps {
 }
 
 export function CustomQuizGame({ initialQuestions, title, initialBackground, initialLogo }: CustomQuizGameProps) {
-    const [questions, setQuestions] = useState(initialQuestions);
+    const [questions] = useState(initialQuestions);
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
     const [score, setScore] = useState(0);
-    const [timeLeft, setTimeLeft] = useState(TIME_LIMIT);
+    const [timeLeft, setTimeLeft] = useState(questions[0]?.timeLimit || DEFAULT_TIME_LIMIT);
     const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
     const [isAnswered, setIsAnswered] = useState(false);
     const [quizFinished, setQuizFinished] = useState(false);
-    const [logo, setLogo] = useState<string | null>(initialLogo);
-    const [background, setBackground] = useState(initialBackground);
 
-    const logoInputRef = useRef<HTMLInputElement>(null);
-    const backgroundInputRef = useRef<HTMLInputElement>(null);
+    const timeLimit = questions[currentQuestionIndex]?.timeLimit || DEFAULT_TIME_LIMIT;
 
     const handleNextQuestion = useCallback(() => {
         setIsAnswered(false);
         setSelectedAnswer(null);
         if (currentQuestionIndex < questions.length - 1) {
-            setCurrentQuestionIndex(prev => prev + 1);
-            setTimeLeft(TIME_LIMIT);
+            const nextIndex = currentQuestionIndex + 1;
+            setCurrentQuestionIndex(nextIndex);
+            setTimeLeft(questions[nextIndex]?.timeLimit || DEFAULT_TIME_LIMIT);
         } else {
             setQuizFinished(true);
         }
-    }, [currentQuestionIndex, questions.length]);
+    }, [currentQuestionIndex, questions]);
     
     useEffect(() => {
         if (quizFinished || isAnswered) return;
 
         if (timeLeft === 0) {
-            setIsAnswered(true); // Mark as answered to show feedback
-            setTimeout(handleNextQuestion, 2000); // Wait 2s before next question
+            setIsAnswered(true);
+            setTimeout(handleNextQuestion, 2000);
             return;
         }
 
@@ -72,47 +70,36 @@ export function CustomQuizGame({ initialQuestions, title, initialBackground, ini
     };
 
     const getButtonClass = (option: string) => {
+        const baseClass = "justify-start text-left h-auto py-3 transition-all duration-300 transform";
         if (!isAnswered) {
-            return "justify-start text-left h-auto py-3 bg-card/80 backdrop-blur-sm";
+            return `${baseClass} bg-card/80 backdrop-blur-sm hover:scale-105 hover:bg-card/100`;
         }
         const isCorrect = option === questions[currentQuestionIndex].correctAnswer;
         const isSelected = option === selectedAnswer;
 
         if (isCorrect) {
-            return "justify-start text-left h-auto py-3 bg-green-500/90 hover:bg-green-600/90 text-white border-green-600";
+            return `${baseClass} scale-105 bg-green-500/90 text-white border-green-600 ring-4 ring-green-300`;
         }
         if (isSelected && !isCorrect) {
-            return "justify-start text-left h-auto py-3 bg-red-500/90 hover:bg-red-600/90 text-white border-red-600";
+            return `${baseClass} scale-105 bg-red-500/90 text-white border-red-600 ring-4 ring-red-300`;
         }
-        return "justify-start text-left h-auto py-3 disabled:opacity-50 bg-card/80 backdrop-blur-sm";
+        return `${baseClass} disabled:opacity-50 bg-card/80 backdrop-blur-sm`;
     };
     
     const restartQuiz = () => {
         setCurrentQuestionIndex(0);
         setScore(0);
-        setTimeLeft(TIME_LIMIT);
+        setTimeLeft(questions[0]?.timeLimit || DEFAULT_TIME_LIMIT);
         setSelectedAnswer(null);
         setIsAnswered(false);
         setQuizFinished(false);
     }
     
-    const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>, setter: (url: string) => void) => {
-        const file = e.target.files?.[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = (event) => {
-                setter(event.target?.result as string);
-            }
-            reader.readAsDataURL(file);
-        }
-    }
-
-
     if (quizFinished) {
         return (
             <main 
                 className="flex min-h-screen flex-col items-center justify-center p-4 bg-cover bg-center"
-                style={{backgroundImage: `url(${background})`}}
+                style={{backgroundImage: `url(${initialBackground})`}}
             >
                 <div className="absolute inset-0 bg-background/50 backdrop-blur-sm"></div>
                 <Card className="w-full max-w-md text-center animate-in fade-in zoom-in-95 z-10 bg-card/80">
@@ -148,16 +135,13 @@ export function CustomQuizGame({ initialQuestions, title, initialBackground, ini
     return (
         <main 
             className="flex min-h-screen flex-col items-center justify-center p-4 bg-cover bg-center transition-all duration-500"
-            style={{backgroundImage: `url(${background})`}}
+            style={{backgroundImage: `url(${initialBackground})`}}
         >
             <div className="absolute inset-0 bg-black/40"></div>
             
-            <input type="file" ref={logoInputRef} className="hidden" accept="image/*" onChange={(e) => handleFileUpload(e, setLogo)} />
-            <input type="file" ref={backgroundInputRef} className="hidden" accept="image/*" onChange={(e) => handleFileUpload(e, setBackground)} />
-
-            {logo && (
+            {initialLogo && (
                 <div className="absolute top-4 right-4 z-20">
-                    <img src={logo} alt="Custom Logo" className="h-24 w-24 object-contain rounded-md shadow-lg" />
+                    <img src={initialLogo} alt="Custom Logo" className="h-24 w-24 object-contain rounded-md shadow-lg" />
                 </div>
             )}
 
@@ -178,7 +162,7 @@ export function CustomQuizGame({ initialQuestions, title, initialBackground, ini
                 </div>
                 <Card className="animate-in fade-in bg-card/80 backdrop-blur-sm border-white/20">
                     <CardHeader>
-                        <Progress value={(timeLeft / TIME_LIMIT) * 100} className="w-full h-2 mb-4" />
+                        <Progress value={(timeLeft / timeLimit) * 100} className="w-full h-2 mb-4" />
                         <CardTitle className="font-headline text-2xl leading-snug">
                             <span className="text-muted-foreground mr-2">{currentQuestionIndex + 1}.</span>
                             {currentQuestion.question}

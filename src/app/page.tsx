@@ -7,7 +7,7 @@ import {
   CardContent,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { BookOpen, Sparkles, Scale, GraduationCap, Gavel } from "lucide-react";
+import { BookOpen, Sparkles, Scale, GraduationCap, Gavel, BrainCircuit } from "lucide-react";
 
 export default function Home() {
   return (
@@ -29,35 +29,16 @@ export default function Home() {
         <Card className="hover:shadow-lg transition-shadow duration-300">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 font-headline">
-              <BookOpen className="h-6 w-6 text-primary" />
-              Chế độ Luyện tập
+              <BrainCircuit className="h-6 w-6 text-primary" />
+              Kiến thức thường trực
             </CardTitle>
             <CardDescription className="font-body">
-              Trả lời các câu hỏi có sẵn để ôn lại kiến thức.
+              Các chủ đề kiến thức chung do bạn tự tạo và quản lý.
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Link href="/quiz" passHref>
-              <Button className="w-full font-bold">Bắt đầu ngay</Button>
-            </Link>
-          </CardContent>
-        </Card>
-
-        <Card className="hover:shadow-lg transition-shadow duration-300">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 font-headline">
-              <Sparkles className="h-6 w-6 text-accent" />
-              Tạo câu hỏi bằng AI
-            </CardTitle>
-            <CardDescription className="font-body">
-              Sử dụng AI để tạo bộ câu hỏi mới từ tài liệu của bạn.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Link href="/generate" passHref>
-              <Button variant="secondary" className="w-full font-bold">
-                Tạo câu hỏi
-              </Button>
+            <Link href="/topics/thuongtruc" passHref>
+              <Button className="w-full font-bold">Xem chủ đề</Button>
             </Link>
           </CardContent>
         </Card>
@@ -92,6 +73,25 @@ export default function Home() {
           <CardContent>
             <Link href="/topics/phapluat" passHref>
               <Button className="w-full font-bold">Xem chủ đề</Button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="hover:shadow-lg transition-shadow duration-300">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 font-headline">
+              <Sparkles className="h-6 w-6 text-accent" />
+              Tạo câu hỏi bằng AI
+            </CardTitle>
+            <CardDescription className="font-body">
+              Sử dụng AI để tạo bộ câu hỏi mới từ tài liệu của bạn.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/generate" passHref>
+              <Button variant="secondary" className="w-full font-bold">
+                Tạo câu hỏi
+              </Button>
             </Link>
           </CardContent>
         </Card>
