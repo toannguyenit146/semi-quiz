@@ -69,19 +69,28 @@ export function CustomQuizGame({ initialQuestions, title, initialBackground, ini
     };
 
     const getButtonClass = (option: string) => {
-        const baseClass = "justify-start text-left h-auto py-3 transition-all duration-300 transform";
+        const baseClass = "justify-start text-left h-auto py-3 transition-all duration-300 transform whitespace-normal";
         if (!isAnswered) {
             return `${baseClass} bg-card/80 backdrop-blur-sm hover:scale-105 hover:bg-card/100`;
         }
         const isCorrectAnswer = option === questions[currentQuestionIndex].correctAnswer;
         const isSelected = option === selectedAnswer;
 
-        if (isCorrectAnswer) {
-            return `${baseClass} scale-105 bg-green-500/90 text-white border-green-600 ring-4 ring-green-300`;
+        if (isSelected) {
+            if (isCorrectAnswer) {
+                // Selected and correct
+                 return `${baseClass} scale-105 bg-green-500/90 text-white border-green-600 ring-4 ring-green-300`;
+            } else {
+                // Selected and incorrect
+                return `${baseClass} scale-105 bg-red-500/80 text-white border-red-600 ring-4 ring-red-400`;
+            }
+        } else {
+             if (isCorrectAnswer) {
+                // Not selected, but is the correct answer
+                return `${baseClass} scale-105 bg-green-500/90 text-white border-green-600 ring-4 ring-green-300`;
+            }
         }
-        if (isSelected && !isCorrectAnswer) {
-            return `${baseClass} scale-105 bg-card/80 ring-4 ring-red-500`;
-        }
+        
         return `${baseClass} disabled:opacity-50 bg-card/80 backdrop-blur-sm`;
     };
     
@@ -185,7 +194,7 @@ export function CustomQuizGame({ initialQuestions, title, initialBackground, ini
                                     {isAnswered && (
                                         <>
                                             {option === questions[currentQuestionIndex].correctAnswer && <CheckCircle className="ml-2 h-5 w-5 text-white"/>}
-                                            {option === selectedAnswer && option !== questions[currentQuestionIndex].correctAnswer && <XCircle className="ml-2 h-5 w-5 text-red-500"/>}
+                                            {option === selectedAnswer && option !== questions[currentQuestionIndex].correctAnswer && <XCircle className="ml-2 h-5 w-5 text-white"/>}
                                         </>
                                     )}
                                 </div>
