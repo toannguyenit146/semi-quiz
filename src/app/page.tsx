@@ -16,7 +16,7 @@ export default function Home() {
         <div className="flex justify-center items-center gap-4 mb-4">
           <Scale className="h-12 w-12 text-primary" />
           <h1 className="text-5xl md:text-7xl font-headline font-bold text-primary">
-            Chính Trị Kahoot
+            Semi
           </h1>
         </div>
         <p className="text-lg md:text-xl text-foreground/80 font-body max-w-2xl mx-auto">

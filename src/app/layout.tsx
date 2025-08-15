@@ -3,7 +3,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: "Chính Trị Kahoot",
+  title: "Semi",
   description: "A quiz app about Vietnamese politics, law, and military.",
 };
 
