@@ -29,9 +29,10 @@ interface Topic {
     id: string;
     title: string;
     description: string;
+    hasQuestions: boolean;
 }
 
-const defaultTopics: Topic[] = [
+const defaultTopicsData: Omit<Topic, 'hasQuestions'>[] = [
     { id: 'chu-de-1', title: 'Tư tưởng Hồ Chí Minh', description: 'Các câu hỏi về tư tưởng, đạo đức, phong cách Hồ Chí Minh.' },
     { id: 'chu-de-2', title: 'Lịch sử Đảng', description: 'Các câu hỏi về các kỳ đại hội và lịch sử Đảng Cộng sản Việt Nam.' },
 ];
@@ -42,29 +43,50 @@ export default function GdctTopicsPage() {
     const [newTopicDescription, setNewTopicDescription] = useState("");
     const [isDialogOpen, setIsDialogOpen] = useState(false);
 
+    const checkTopicsForQuestions = (topicsToCheck: Omit<Topic, 'hasQuestions'>[]): Topic[] => {
+        return topicsToCheck.map(topic => {
+            const savedQuizData = localStorage.getItem(`quiz-gdct-${topic.id}`);
+            let hasQuestions = false;
+            if (savedQuizData) {
+                const quizData = JSON.parse(savedQuizData);
+                hasQuestions = quizData.questions && quizData.questions.length > 0;
+            } else {
+                 // Check if it is a default topic that has questions
+                if (['chu-de-1', 'chu-de-2'].includes(topic.id)) {
+                    hasQuestions = true;
+                }
+            }
+            return { ...topic, hasQuestions };
+        });
+    };
+
     useEffect(() => {
         const savedTopics = localStorage.getItem("gdct-topics");
+        let topicsToLoad: Omit<Topic, 'hasQuestions'>[];
         if (savedTopics) {
-            setTopics(JSON.parse(savedTopics));
+            topicsToLoad = JSON.parse(savedTopics);
         } else {
-            setTopics(defaultTopics);
+            topicsToLoad = defaultTopicsData;
         }
+        setTopics(checkTopicsForQuestions(topicsToLoad));
     }, []);
 
-    const saveTopics = (newTopics: Topic[]) => {
-        setTopics(newTopics);
+    const saveTopics = (newTopics: Omit<Topic, 'hasQuestions'>[]) => {
+        const topicsWithQuestionStatus = checkTopicsForQuestions(newTopics);
+        setTopics(topicsWithQuestionStatus);
         localStorage.setItem("gdct-topics", JSON.stringify(newTopics));
     };
 
     const handleAddTopic = () => {
         if (!newTopicTitle.trim() || !newTopicDescription.trim()) return;
         
-        const newTopic: Topic = {
+        const newTopic: Omit<Topic, 'hasQuestions'> = {
             id: `chu-de-${Date.now()}`,
             title: newTopicTitle,
             description: newTopicDescription,
         };
-        const updatedTopics = [...topics, newTopic];
+        const currentTopics = topics.map(({id, title, description}) => ({id, title, description}));
+        const updatedTopics = [...currentTopics, newTopic];
         saveTopics(updatedTopics);
 
         // Reset form and close dialog
@@ -74,7 +96,8 @@ export default function GdctTopicsPage() {
     };
 
     const handleDeleteTopic = (topicId: string) => {
-        const updatedTopics = topics.filter(topic => topic.id !== topicId);
+        const currentTopics = topics.map(({id, title, description}) => ({id, title, description}));
+        const updatedTopics = currentTopics.filter(topic => topic.id !== topicId);
         saveTopics(updatedTopics);
         // Also remove quiz data associated with the topic
         localStorage.removeItem(`quiz-gdct-${topicId}`);
@@ -148,8 +171,9 @@ export default function GdctTopicsPage() {
                         </CardHeader>
                         <CardContent className="flex-grow"></CardContent>
                         <CardFooter className="flex gap-4">
-                             <Link href={`/quiz-gdct?topic=${topic.id}`} passHref className="flex-1">
-                                <Button className="w-full">
+                             <Link href={`/quiz-gdct?topic=${topic.id}`} passHref className="flex-1"
+                                onClick={(e) => !topic.hasQuestions && e.preventDefault()}>
+                                <Button className="w-full" disabled={!topic.hasQuestions} aria-disabled={!topic.hasQuestions}>
                                     <Play className="mr-2 h-4 w-4"/>
                                     Bắt đầu
                                 </Button>

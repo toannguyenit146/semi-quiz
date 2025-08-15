@@ -29,9 +29,10 @@ interface Topic {
     id: string;
     title: string;
     description: string;
+    hasQuestions: boolean;
 }
 
-const defaultTopics: Topic[] = [
+const defaultTopicsData: Omit<Topic, 'hasQuestions'>[] = [
     { id: 'hien-phap', title: 'Hiến pháp', description: 'Các câu hỏi về Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam.' },
     { id: 'luat-hinh-su', title: 'Luật Hình sự', description: 'Các câu hỏi về Bộ luật Hình sự và các quy định liên quan.' },
 ];
@@ -42,29 +43,49 @@ export default function PhapLuatTopicsPage() {
     const [newTopicDescription, setNewTopicDescription] = useState("");
     const [isDialogOpen, setIsDialogOpen] = useState(false);
 
+    const checkTopicsForQuestions = (topicsToCheck: Omit<Topic, 'hasQuestions'>[]): Topic[] => {
+        return topicsToCheck.map(topic => {
+            const savedQuizData = localStorage.getItem(`quiz-phapluat-${topic.id}`);
+            let hasQuestions = false;
+            if (savedQuizData) {
+                const quizData = JSON.parse(savedQuizData);
+                hasQuestions = quizData.questions && quizData.questions.length > 0;
+            } else {
+                if (['hien-phap', 'luat-hinh-su'].includes(topic.id)) {
+                    hasQuestions = true;
+                }
+            }
+            return { ...topic, hasQuestions };
+        });
+    };
+
     useEffect(() => {
         const savedTopics = localStorage.getItem("phapluat-topics");
+        let topicsToLoad: Omit<Topic, 'hasQuestions'>[];
         if (savedTopics) {
-            setTopics(JSON.parse(savedTopics));
+            topicsToLoad = JSON.parse(savedTopics);
         } else {
-            setTopics(defaultTopics);
+            topicsToLoad = defaultTopicsData;
         }
+        setTopics(checkTopicsForQuestions(topicsToLoad));
     }, []);
 
-    const saveTopics = (newTopics: Topic[]) => {
-        setTopics(newTopics);
+    const saveTopics = (newTopics: Omit<Topic, 'hasQuestions'>[]) => {
+        const topicsWithQuestionStatus = checkTopicsForQuestions(newTopics);
+        setTopics(topicsWithQuestionStatus);
         localStorage.setItem("phapluat-topics", JSON.stringify(newTopics));
     };
 
     const handleAddTopic = () => {
         if (!newTopicTitle.trim() || !newTopicDescription.trim()) return;
 
-        const newTopic: Topic = {
+        const newTopic: Omit<Topic, 'hasQuestions'> = {
             id: `chu-de-${Date.now()}`,
             title: newTopicTitle,
             description: newTopicDescription,
         };
-        const updatedTopics = [...topics, newTopic];
+        const currentTopics = topics.map(({id, title, description}) => ({id, title, description}));
+        const updatedTopics = [...currentTopics, newTopic];
         saveTopics(updatedTopics);
 
         setNewTopicTitle("");
@@ -73,7 +94,8 @@ export default function PhapLuatTopicsPage() {
     };
 
     const handleDeleteTopic = (topicId: string) => {
-        const updatedTopics = topics.filter(topic => topic.id !== topicId);
+        const currentTopics = topics.map(({id, title, description}) => ({id, title, description}));
+        const updatedTopics = currentTopics.filter(topic => topic.id !== topicId);
         saveTopics(updatedTopics);
         localStorage.removeItem(`quiz-phapluat-${topicId}`);
     };
@@ -146,8 +168,9 @@ export default function PhapLuatTopicsPage() {
                         </CardHeader>
                         <CardContent className="flex-grow"></CardContent>
                         <CardFooter className="flex gap-4">
-                             <Link href={`/quiz-phapluat?topic=${topic.id}`} passHref className="flex-1">
-                                <Button className="w-full">
+                             <Link href={`/quiz-phapluat?topic=${topic.id}`} passHref className="flex-1"
+                                 onClick={(e) => !topic.hasQuestions && e.preventDefault()}>
+                                <Button className="w-full" disabled={!topic.hasQuestions} aria-disabled={!topic.hasQuestions}>
                                     <Play className="mr-2 h-4 w-4"/>
                                     Bắt đầu
                                 </Button>
