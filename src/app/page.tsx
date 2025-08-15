@@ -1,3 +1,67 @@
+import Link from "next/link";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { BookOpen, Sparkles, Scale } from "lucide-react";
+
 export default function Home() {
-  return <></>;
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center p-4 md:p-24 bg-background">
+      <div className="text-center mb-12">
+        <div className="flex justify-center items-center gap-4 mb-4">
+          <Scale className="h-12 w-12 text-primary" />
+          <h1 className="text-5xl md:text-7xl font-headline font-bold text-primary">
+            Chính Trị Kahoot
+          </h1>
+        </div>
+        <p className="text-lg md:text-xl text-foreground/80 font-body max-w-2xl mx-auto">
+          Kiểm tra kiến thức của bạn về chính trị, luật pháp và quân đội Việt
+          Nam.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl">
+        <Card className="hover:shadow-lg transition-shadow duration-300">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 font-headline">
+              <BookOpen className="h-6 w-6 text-primary" />
+              Chế độ Luyện tập
+            </CardTitle>
+            <CardDescription className="font-body">
+              Trả lời các câu hỏi có sẵn để ôn lại kiến thức.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/quiz" passHref>
+              <Button className="w-full font-bold">Bắt đầu ngay</Button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="hover:shadow-lg transition-shadow duration-300">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 font-headline">
+              <Sparkles className="h-6 w-6 text-accent" />
+              Tạo câu hỏi bằng AI
+            </CardTitle>
+            <CardDescription className="font-body">
+              Sử dụng AI để tạo bộ câu hỏi mới từ tài liệu của bạn.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/generate" passHref>
+              <Button variant="secondary" className="w-full font-bold">
+                Tạo câu hỏi
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+      </div>
+    </main>
+  );
 }
