@@ -8,7 +8,7 @@ import {
   CardFooter,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Play, Settings } from "lucide-react";
+import { ArrowLeft, Play, Settings, PlusCircle } from "lucide-react";
 
 const topics = [
     { id: 'hien-phap', title: 'Hiến pháp', description: 'Các câu hỏi về Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam.' },
@@ -19,12 +19,18 @@ export default function PhapLuatTopicsPage() {
   return (
     <main className="flex min-h-screen flex-col items-center p-4 md:p-24 bg-background">
         <div className="w-full max-w-4xl">
-            <Link href="/" className="mb-8 inline-block">
-                <Button variant="ghost">
-                    <ArrowLeft className="mr-2 h-4 w-4" />
-                    Trang chủ
+            <div className="flex justify-between items-center mb-8">
+                <Link href="/" className="inline-block">
+                    <Button variant="ghost">
+                        <ArrowLeft className="mr-2 h-4 w-4" />
+                        Trang chủ
+                    </Button>
+                </Link>
+                <Button>
+                    <PlusCircle className="mr-2 h-4 w-4"/>
+                    Thêm chủ đề mới
                 </Button>
-            </Link>
+            </div>
             <div className="text-center mb-12">
                  <h1 className="text-4xl md:text-5xl font-headline font-bold text-primary">
                     Chủ đề Kiến thức Pháp luật

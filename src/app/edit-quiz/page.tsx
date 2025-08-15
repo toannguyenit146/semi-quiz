@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ArrowLeft, Save, Trash2, PlusCircle, Upload, Image as ImageIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { Question } from '@/lib/questions';
@@ -167,7 +168,7 @@ export default function EditQuizPage() {
                                     </Button>
                                     <input type="file" ref={logoInputRef} className="hidden" accept="image/*" onChange={(e) => handleFileUpload(e, (url) => setLogo(url))}/>
                                 </div>
-                                {logo && <img src={logo} alt="Logo preview" className="mt-2 rounded-md h-20 w-auto bg-muted p-2" />}
+                                {logo && <img src={logo} alt="Logo preview" className="mt-2 rounded-md h-40 w-40 object-contain bg-muted p-2" />}
                             </div>
                         </div>
 
@@ -199,12 +200,21 @@ export default function EditQuizPage() {
                                                 />
                                             ))}
                                         </div>
-                                         <Input 
-                                            placeholder="Đáp án đúng (chép lại nội dung đáp án đúng vào đây)"
-                                            value={q.correctAnswer}
-                                            onChange={e => handleQuestionChange(qIndex, 'correctAnswer', e.target.value)}
-                                            className="border-primary"
-                                        />
+                                        <div>
+                                            <Label className="mb-2 block">Đáp án đúng</Label>
+                                            <RadioGroup
+                                                value={q.correctAnswer}
+                                                onValueChange={value => handleQuestionChange(qIndex, 'correctAnswer', value)}
+                                                className="flex flex-col md:flex-row gap-4"
+                                            >
+                                                {q.options.map((option, oIndex) => (
+                                                    <div key={oIndex} className="flex items-center space-x-2">
+                                                        <RadioGroupItem value={option} id={`q${qIndex}-o${oIndex}`} disabled={!option.trim()}/>
+                                                        <Label htmlFor={`q${qIndex}-o${oIndex}`} className="flex-1">Đáp án {oIndex + 1}</Label>
+                                                    </div>
+                                                ))}
+                                            </RadioGroup>
+                                        </div>
                                     </div>
                                 </Card>
                             ))}

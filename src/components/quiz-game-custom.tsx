@@ -157,7 +157,7 @@ export function CustomQuizGame({ initialQuestions, title, initialBackground, ini
 
             {logo && (
                 <div className="absolute top-4 right-4 z-20">
-                    <img src={logo} alt="Custom Logo" className="h-16 w-auto rounded-md shadow-lg" />
+                    <img src={logo} alt="Custom Logo" className="h-24 w-24 object-contain rounded-md shadow-lg" />
                 </div>
             )}
 
@@ -170,14 +170,6 @@ export function CustomQuizGame({ initialQuestions, title, initialBackground, ini
                                 Thoát
                             </Button>
                         </Link>
-                         <Button variant="ghost" size="sm" className="text-white hover:bg-white/20 hover:text-white" onClick={() => backgroundInputRef.current?.click()}>
-                            <ImageIcon className="mr-2 h-4 w-4" />
-                            Nền
-                        </Button>
-                        <Button variant="ghost" size="sm" className="text-white hover:bg-white/20 hover:text-white" onClick={() => logoInputRef.current?.click()}>
-                            <Upload className="mr-2 h-4 w-4" />
-                            Logo
-                        </Button>
                     </div>
                     <p className="font-bold text-lg">{title}</p>
                     <p className="font-mono text-lg font-bold w-24 text-right">
