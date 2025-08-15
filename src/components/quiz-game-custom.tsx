@@ -14,9 +14,10 @@ interface CustomQuizGameProps {
     initialQuestions: Question[];
     title: string;
     initialBackground: string;
+    initialLogo: string | null;
 }
 
-export function CustomQuizGame({ initialQuestions, title, initialBackground }: CustomQuizGameProps) {
+export function CustomQuizGame({ initialQuestions, title, initialBackground, initialLogo }: CustomQuizGameProps) {
     const [questions, setQuestions] = useState(initialQuestions);
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
     const [score, setScore] = useState(0);
@@ -24,7 +25,7 @@ export function CustomQuizGame({ initialQuestions, title, initialBackground }: C
     const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
     const [isAnswered, setIsAnswered] = useState(false);
     const [quizFinished, setQuizFinished] = useState(false);
-    const [logo, setLogo] = useState<string | null>(null);
+    const [logo, setLogo] = useState<string | null>(initialLogo);
     const [background, setBackground] = useState(initialBackground);
 
     const logoInputRef = useRef<HTMLInputElement>(null);

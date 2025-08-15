@@ -1,0 +1,64 @@
+import Link from "next/link";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft, Play, Settings } from "lucide-react";
+
+const topics = [
+    { id: 'chu-de-1', title: 'Tư tưởng Hồ Chí Minh', description: 'Các câu hỏi về tư tưởng, đạo đức, phong cách Hồ Chí Minh.' },
+    { id: 'chu-de-2', title: 'Lịch sử Đảng', description: 'Các câu hỏi về các kỳ đại hội và lịch sử Đảng Cộng sản Việt Nam.' },
+];
+
+export default function GdctTopicsPage() {
+  return (
+    <main className="flex min-h-screen flex-col items-center p-4 md:p-24 bg-background">
+        <div className="w-full max-w-4xl">
+            <Link href="/" className="mb-8 inline-block">
+                <Button variant="ghost">
+                    <ArrowLeft className="mr-2 h-4 w-4" />
+                    Trang chủ
+                </Button>
+            </Link>
+            <div className="text-center mb-12">
+                 <h1 className="text-4xl md:text-5xl font-headline font-bold text-primary">
+                    Chủ đề Kiến thức GDCT
+                </h1>
+                <p className="text-lg text-foreground/80 font-body mt-2">
+                    Chọn một chủ đề để bắt đầu hoặc điều chỉnh câu hỏi.
+                </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {topics.map((topic) => (
+                    <Card key={topic.id} className="hover:shadow-lg transition-shadow duration-300 flex flex-col">
+                        <CardHeader>
+                            <CardTitle className="font-headline">{topic.title}</CardTitle>
+                            <CardDescription className="font-body">{topic.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="flex-grow"></CardContent>
+                        <CardFooter className="flex gap-4">
+                             <Link href={`/quiz-gdct?topic=${topic.id}`} passHref className="flex-1">
+                                <Button className="w-full">
+                                    <Play className="mr-2 h-4 w-4"/>
+                                    Bắt đầu
+                                </Button>
+                            </Link>
+                            <Link href={`/edit-quiz?category=gdct&topic=${topic.id}`} passHref className="flex-1">
+                                <Button variant="outline" className="w-full">
+                                    <Settings className="mr-2 h-4 w-4"/>
+                                    Điều chỉnh
+                                </Button>
+                            </Link>
+                        </CardFooter>
+                    </Card>
+                ))}
+            </div>
+        </div>
+    </main>
+  );
+}

@@ -73,8 +73,8 @@ export default function Home() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Link href="/quiz-gdct" passHref>
-              <Button className="w-full font-bold">Làm bài</Button>
+            <Link href="/topics/gdct" passHref>
+              <Button className="w-full font-bold">Xem chủ đề</Button>
             </Link>
           </CardContent>
         </Card>
@@ -90,8 +90,8 @@ export default function Home() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Link href="/quiz-phapluat" passHref>
-              <Button className="w-full font-bold">Làm bài</Button>
+            <Link href="/topics/phapluat" passHref>
+              <Button className="w-full font-bold">Xem chủ đề</Button>
             </Link>
           </CardContent>
         </Card>
