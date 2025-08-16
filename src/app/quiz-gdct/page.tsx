@@ -16,6 +16,7 @@ const defaultQuizData: { [key: string]: { questions: Question[], background: str
         question: "Tư tưởng cốt lõi của Chủ tịch Hồ Chí Minh là gì?",
         options: ["Độc lập dân tộc gắn liền với chủ nghĩa xã hội", "Công nghiệp hóa, hiện đại hóa", "Kinh tế thị trường định hướng xã hội chủ nghĩa", "Hội nhập quốc tế"],
         correctAnswer: "Độc lập dân tộc gắn liền với chủ nghĩa xã hội",
+        timeLimit: 20
       },
     ],
     background: "https://placehold.co/1920x1080.png"
@@ -27,6 +28,7 @@ const defaultQuizData: { [key: string]: { questions: Question[], background: str
             question: "Đại hội Đảng Cộng sản Việt Nam lần thứ nhất diễn ra vào năm nào?",
             options: ["1930", "1935", "1945", "1951"],
             correctAnswer: "1935",
+            timeLimit: 20
         },
     ],
     background: "https://placehold.co/1920x1080.png"

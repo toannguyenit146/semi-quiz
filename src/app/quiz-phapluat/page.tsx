@@ -15,6 +15,7 @@ const defaultQuizData: { [key: string]: { questions: Question[], background: str
             question: "Theo Hiến pháp 2013, cơ quan nào có quyền giám sát tối cao đối với toàn bộ hoạt động của Nhà nước?",
             options: ["Chính phủ", "Tòa án nhân dân tối cao", "Viện kiểm sát nhân dân tối cao", "Quốc hội"],
             correctAnswer: "Quốc hội",
+            timeLimit: 20
         },
     ],
     background: "https://placehold.co/1920x1080.png"
@@ -26,6 +27,7 @@ const defaultQuizData: { [key: string]: { questions: Question[], background: str
             question: "Người đủ bao nhiêu tuổi trở lên thì phải chịu trách nhiệm hình sự về mọi tội phạm?",
             options: ["14 tuổi", "16 tuổi", "18 tuổi", "20 tuổi"],
             correctAnswer: "16 tuổi",
+            timeLimit: 20
         },
     ],
     background: "https://placehold.co/1920x1080.png"
