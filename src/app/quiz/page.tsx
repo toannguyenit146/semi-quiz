@@ -59,6 +59,7 @@ export default function QuizPage() {
     const searchParams = useSearchParams();
     const category = searchParams.get('category');
     const topicId = searchParams.get('topic');
+    const isCustom = searchParams.get('custom') === 'true';
 
     const [questions, setQuestions] = useState<Question[] | null>(null);
     const [background, setBackground] = useState<string | null>(null);
@@ -68,11 +69,19 @@ export default function QuizPage() {
 
     useEffect(() => {
         setIsLoading(true);
-        if (category && topicId) {
+        if (isCustom) {
+            const customQuizData = sessionStorage.getItem('customQuiz');
+            if (customQuizData) {
+                const parsedQuestions = JSON.parse(customQuizData);
+                setQuestions(parsedQuestions);
+                setTitle("Bài quiz do AI tạo");
+                setBackground("https://placehold.co/1920x1080.png"); 
+                setLogo(null);
+            }
+        } else if (category && topicId) {
             const savedData = localStorage.getItem(`quiz-${category}-${topicId}`);
             let quizTitle = "Quiz";
             
-            // Cố gắng lấy title từ localStorage của topics trước
             const savedTopics = localStorage.getItem(`${category}-topics`);
             if (savedTopics) {
                 const topics = JSON.parse(savedTopics);
@@ -89,18 +98,17 @@ export default function QuizPage() {
                 setLogo(savedLogo);
                 setTitle(quizTitle);
             } else {
-                // Dùng dữ liệu mặc định nếu không có trong localStorage
                 const defaultData = defaultQuizData[category]?.[topicId];
                 if (defaultData) {
                     setQuestions(defaultData.questions);
                     setBackground(defaultData.background);
-                    setTitle(defaultData.title); // Lấy title từ data mặc định
+                    setTitle(defaultData.title);
                     setLogo(defaultData.logo || null);
                 }
             }
         }
         setIsLoading(false);
-    }, [category, topicId]);
+    }, [category, topicId, isCustom]);
 
 
     if (isLoading || !questions || !background) {
